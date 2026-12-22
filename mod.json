@@ -1,0 +1,16 @@
+{
+  "geode": "6.0.0",
+  "gd": {
+    "android": "2.2091"
+  },
+  "id": "nova.menu",
+  "name": "NOVA Menu",
+  "version": "v1.0.0",
+  "developer": "NOVA Menu Contributors",
+  "description": "A searchable, touch-friendly Geometry Dash mod menu for Android 64-bit.",
+  "tags": [
+    "gameplay",
+    "utility",
+    "customization"
+  ]
+}

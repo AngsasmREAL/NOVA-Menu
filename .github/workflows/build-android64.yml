@@ -1,0 +1,28 @@
+name: Build NOVA Menu (Android64)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+
+jobs:
+  build:
+    name: Build .geode for Android64
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Build with Geode SDK
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          target: Android64
+          sdk: 6.0.0
+
+      - name: Upload .geode artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: NOVA-Menu-Android64
+          path: ${{ steps.build.outputs.build-output }}
+          if-no-files-found: error
