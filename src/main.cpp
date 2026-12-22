@@ -204,7 +204,6 @@ protected:
 
         m_searchInput = TextInput::create(270.f, "Search features...", "bigFont.fnt");
         m_searchInput->setPosition({316.f, 204.f});
-        m_searchInput->setTextAlign(TextInputAlign::Left);
         m_searchInput->setCallback([this](std::string const& value) {
             m_search = value;
             this->rebuildFeatureList();
@@ -491,7 +490,7 @@ void addFloatingButton(CCNode* parent) {
 } // namespace
 
 class $modify(NovaBaseGameLayer, GJBaseGameLayer) {
-    void collisionCheckObjects(PlayerObject* player, gd::vector<GameObject*>* objects, int objectCount, float dt) {
+    void collisionCheckObjects(PlayerObject* player, std::vector<GameObject*>* objects, int objectCount, float dt) {
         bool const isCurrentPlayer = player && (player == this->m_player1 || player == this->m_player2);
         if (!isCurrentPlayer || !objects || !featureEnabled("noclip")) {
             return GJBaseGameLayer::collisionCheckObjects(player, objects, objectCount, dt);
@@ -499,7 +498,7 @@ class $modify(NovaBaseGameLayer, GJBaseGameLayer) {
 
         // For 2.2091, filter solid blocks, hazards, slope collision types and animated hazards.
         // Keep other objects so portals, triggers, orbs and collectables still reach the original logic.
-        gd::vector<GameObject*> filtered;
+        std::vector<GameObject*> filtered;
         filtered.reserve(objects->size());
         int const count = std::min(objectCount, static_cast<int>(objects->size()));
         for (int i = 0; i < count; ++i) {
