@@ -1,4 +1,5 @@
-# NOVA Menu — Geode Android64 starter project
+# TOTALLY NOT AI
+## NOVA Menu — Geode Android64 starter project
 
 Target: Geometry Dash **2.2091** / Geode **6.0.0** / Android **64-bit (arm64-v8a)**.
 
